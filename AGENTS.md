@@ -26,6 +26,9 @@ Jonathan set the draft pull request flow on 2026-10-25. Jonathan set this rule o
 ## Tooling
 
 - Prefer `nub` over `node`, `bun`, and other package managers. Run files with `nub <file>`, scripts with `nub run`, local CLIs with `nubx`, and installs with `nub install` or `nub add`. Use `nub --node <file>` for strict, unaugmented Node.
+- Typecheck gates on `tsrs` `7.1.0-beta.tsrs7` only. Root `typecheck` runs `tsrs --noEmit`, then `tsrs -p tsconfig.test.json --noEmit`. The `example` workspace `typecheck` runs `tsrs --noEmit`. `nub run check` and CI call those scripts. They do not call `effect:diagnostics`.
+- `effect:diagnostics` is a separate, non-gating script. It runs `effect-tsgo tsc --noEmit` from `@effect/tsgo` `0.74.1`. Do not add it to `check` or to CI.
+- The editor TypeScript SDK stays at `./node_modules/tsrs/tsdk`. That path is present in `tsrs@7.1.0-beta.tsrs7`.
 - Lint uses the shared `oxlint-plugin-solzero` config in `oxlint.config.ts`, with the Effect rules as errors in `src/` and `example/`. Fix a violation instead of turning its rule off.
 - Skills live in `.agents/skills`. `.claude/skills` links to them, and `skills-lock.json` records their sources.
 

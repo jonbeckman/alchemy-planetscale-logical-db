@@ -19,7 +19,7 @@ nub run typecheck
 nub run build
 ```
 
-`typecheck` runs `tsrs --noEmit` with `tsconfig.json`, then `tsrs -p tsconfig.test.json --noEmit`. `build` runs `tsc -p tsconfig.build.json`.
+`typecheck` gates on `tsrs` `7.1.0-beta.tsrs7`. It runs `tsrs --noEmit` with `tsconfig.json`, then `tsrs -p tsconfig.test.json --noEmit`. The `example` workspace runs `tsrs --noEmit`. `build` runs `tsc -p tsconfig.build.json`.
 
 The installed `tsrs` package records the TypeScript commit it ports. Read `tsrs.typescriptVersion` and `tsrs.typescriptCommit` in `node_modules/tsrs/package.json`.
 
@@ -27,7 +27,7 @@ The installed `tsrs` package records the TypeScript commit it ports. Read `tsrs.
 
 The `tsrs` CLI accepts the same flags as `tsc`. Pass the flags the project scripts already pass. Do not add `--fast` unless a script already sets it.
 
-For a programmatic compiler, import the installed package. Entry points are the `exports` field in `node_modules/tsrs/package.json` (`tsrs`, `tsrs/sync`, `tsrs/async`, and the `tsrs/ast` paths). Read `node_modules/tsrs/README.md` and the types beside the entry point before you call them.
+For a programmatic compiler, import the installed package. Entry points are the `exports` field in `node_modules/tsrs/package.json`. The compiler APIs are `tsrs/sync` and `tsrs/async`. The `tsrs/ast` paths expose the AST helpers. The package root export is version metadata. Read `node_modules/tsrs/README.md` and the types beside the entry point before you call them.
 
 Effect diagnostics already have a script:
 
@@ -35,4 +35,4 @@ Effect diagnostics already have a script:
 nub run effect:diagnostics
 ```
 
-That runs `effect-tsrs diagnostics`. Do not add a second diagnostics runner.
+That runs `effect-tsgo tsc --noEmit` from `@effect/tsgo` `0.74.1`. The script is separate from `typecheck` and is not part of `check` or CI. Do not add a second diagnostics runner, and do not add `effect:diagnostics` to `check`.

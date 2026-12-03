@@ -29,7 +29,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "check": "nub run typecheck && nub run lint && nub run format && nub run test && nub run build && nub run --cwd example typecheck",
-    "effect:diagnostics": "effect-tsrs diagnostics --project tsconfig.json --lspconfig '{}'",
+    "effect:diagnostics": "effect-tsgo tsc --noEmit",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint": "oxlint --deny-warnings",
@@ -46,17 +46,17 @@
   "devDependencies": {
     "@alchemy.run/planetscale": "2.0.0-beta.87",
     "@effect/platform-node": "4.1.7",
+    "@effect/tsgo": "0.74.1",
     "@mpsuesser/oxlint-plugin-effect": "0.6.0",
     "@types/node": "24.19.2",
     "@types/pg": "^8.15.6",
-    "@yielded/effect-tsrs": "0.2.3",
     "alchemy": "2.0.0-beta.87",
     "effect": "4.1.7",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-plugin-solzero": "0.1.0",
     "tegami": "1.5.0",
-    "tsrs": "0.25.0-ts7.1.0-beta",
+    "tsrs": "7.1.0-beta.tsrs7",
     "typescript": "7.0.2"
   },
   "peerDependencies": {
