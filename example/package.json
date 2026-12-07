@@ -13,16 +13,16 @@
     "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
-    "@alchemy.run/planetscale": "2.0.0-beta.87",
+    "@alchemy.run/planetscale": "2.0.0-beta.88",
     "@electric-sql/pglite": "0.5.16",
     "@electric-sql/pglite-socket": "0.2.19",
-    "alchemy": "2.0.0-beta.87",
+    "alchemy": "2.0.0-beta.88",
     "alchemy-planetscale-logical-db": "workspace:*",
-    "effect": "4.1.7",
+    "effect": "4.2.0",
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "@effect/platform-node": "4.1.7",
+    "@effect/platform-node": "4.2.0",
     "@types/node": "24.19.2",
     "@types/pg": "^8.15.6",
     "tsrs": "7.1.0-beta.tsrs7",

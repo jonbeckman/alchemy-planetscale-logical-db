@@ -44,14 +44,14 @@
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "@alchemy.run/planetscale": "2.0.0-beta.87",
-    "@effect/platform-node": "4.1.7",
+    "@alchemy.run/planetscale": "2.0.0-beta.88",
+    "@effect/platform-node": "4.2.0",
     "@effect/tsgo": "0.74.1",
     "@mpsuesser/oxlint-plugin-effect": "0.6.0",
     "@types/node": "24.19.2",
     "@types/pg": "^8.15.6",
-    "alchemy": "2.0.0-beta.87",
-    "effect": "4.1.7",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-plugin-solzero": "0.1.0",
@@ -67,7 +67,7 @@
   "devEngines": {
     "packageManager": {
       "name": "nub",
-      "version": "0.11.2",
+      "version": "0.11.3",
       "onFail": "warn"
     },
     "runtime": {
@@ -78,5 +78,5 @@
   "engines": {
     "node": ">=24.15.0 <25"
   },
-  "packageManager": "nub@0.11.2"
+  "packageManager": "nub@0.11.3"
 }
