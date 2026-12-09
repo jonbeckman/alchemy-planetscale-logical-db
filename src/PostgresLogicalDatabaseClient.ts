@@ -104,25 +104,9 @@ function originConnectionUrl(origin: PostgresOrigin, database: string) {
   url.username = origin.user
   url.password = Redacted.value(origin.password)
   url.pathname = `/${database}`
-  url.searchParams.set("sslmode", "verify-full")
 
   return url.toString()
 }
-
-function removePgSslQueryParams(uri: string) {
-  const url = new URL(uri)
-  url.searchParams.delete("sslmode")
-  url.searchParams.delete("channel_binding")
-
-  return url.toString()
-}
-
-const stripPgSslQueryParams = (uri: string): string =>
-  Match.value(URL.canParse(uri)).pipe(
-    Match.when(true, () => removePgSslQueryParams(uri)),
-    Match.when(false, () => uri),
-    Match.exhaustive,
-  )
 
 const query = <Row extends QueryResultRow = QueryResultRow>(
   client: Client,
@@ -166,7 +150,8 @@ const withPostgresClient = <Use extends (client: Client) => Effect.All.EffectAny
   Effect.acquireUseRelease(
     connectPostgresClient(
       new Client({
-        connectionString: stripPgSslQueryParams(originConnectionUrl(origin, database)),
+        connectionString: originConnectionUrl(origin, database),
+        // pg-connection-string replaces this ssl object when the URL contains sslmode.
         ssl: { rejectUnauthorized: true },
       }),
     ),
