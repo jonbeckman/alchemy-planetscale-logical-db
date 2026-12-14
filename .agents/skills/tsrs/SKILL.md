@@ -35,4 +35,4 @@ Effect diagnostics already have a script:
 nub run effect:diagnostics
 ```
 
-That runs `effect-tsgo tsc --noEmit` from `@effect/tsgo` `0.74.1`. The script is separate from `typecheck` and is not part of `check` or CI. Do not add a second diagnostics runner, and do not add `effect:diagnostics` to `check`.
+That runs `effect-tsgo tsc --noEmit` from `@effect/tsgo` `0.78.0`. The script is separate from `typecheck` and is not part of `check` or CI. Do not add a second diagnostics runner, and do not add `effect:diagnostics` to `check`.

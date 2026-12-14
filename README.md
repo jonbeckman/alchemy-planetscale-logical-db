@@ -24,7 +24,7 @@ nub add alchemy-planetscale-logical-db
 The package expects Alchemy v2 and Effect from the consuming project:
 
 ```sh
-nub add alchemy@2.0.0-beta.88 @alchemy.run/planetscale@2.0.0-beta.88 effect@4.2.0
+nub add alchemy@2.0.0-beta.88 @alchemy.run/planetscale@2.0.0-beta.88 effect@4.2.1
 ```
 
 The supported minimum is the peerDependencies range:
