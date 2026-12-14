@@ -55,7 +55,7 @@
       "sourceType": "local"
     },
     "tsrs": {
-      "computedHash": "f811d16a25b200b9a9665e349b24eb357b570bec2d12dd88d4a4a424717aba50",
+      "computedHash": "ab10423e9c51632daa304bca86c9d36f345ec7243bcfd055aee920a2ec735ac6",
       "source": "./.agents/skills/tsrs",
       "sourceType": "local"
     }
