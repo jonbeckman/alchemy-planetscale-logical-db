@@ -1,8 +1,8 @@
 {
   "skills": {
     "alchemy": {
-      "commit": "ff7e2e24e4795ceaf5d60ea76aa7e3f883d3ee4d",
-      "computedHash": "c1606128ab9c50277027b0bc021470dc602b51612f2730065b01ff88fdd34216",
+      "commit": "b9c40138dff371bbe9260f22cc8e7fc09280d59e",
+      "computedHash": "3a8c9450223b836a023d7865e6c46eafda69b2c0989326ec7a2efe57f1c0ec60",
       "skillPath": "skills/alchemy/SKILL.md",
       "source": "wyattjoh/skills",
       "sourceType": "github"
