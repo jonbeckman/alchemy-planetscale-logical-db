@@ -86,9 +86,9 @@ function quoteExternalIdentifier(label: string, value: string) {
 const quoteQualifiedIdentifier = (schema: string, value: string) =>
   `${quoteIdentifier(schema)}.${quoteIdentifier(value)}`
 
-class PostgresClientError extends Schema.Class<PostgresClientError>("PostgresClientError")({
+const PostgresClientError = Schema.Struct({
   code: Schema.String,
-}) {}
+})
 
 export const isDuplicateDatabaseError = <E>(error: E) =>
   Schema.decodeUnknownOption(PostgresClientError)(error).pipe(
