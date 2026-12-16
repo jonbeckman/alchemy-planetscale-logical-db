@@ -7,7 +7,7 @@ import { github } from "tegami/plugins/github"
 const publishedPackageId = "npm:alchemy-planetscale-logical-db"
 
 const release = tegami({
-  ignore: ["alchemy-planetscale-logical-db-example", "lint"],
+  ignore: ["alchemy-planetscale-logical-db-example"],
   npm: {
     client: "nub",
   },
