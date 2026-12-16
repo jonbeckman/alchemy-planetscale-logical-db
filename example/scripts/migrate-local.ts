@@ -67,7 +67,8 @@ const runMigrations = (input: {
 const MigrateLocalProgram = Effect.fn("MigrateLocalProgram")(function* () {
   const fs = yield* FileSystem.FileSystem
   const path = yield* Path.Path
-  const project = getProject(yield* appSlugConfig)
+  const slug = yield* appSlugConfig
+  const project = yield* getProject(slug)
   const databaseUrl = Redacted.value(yield* databaseUrlConfig)
   const client = openSqlClient(databaseUrl)
 

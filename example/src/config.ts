@@ -1,4 +1,5 @@
 import * as Arr from "effect/Array"
+import * as Effect from "effect/Effect"
 import * as Option from "effect/Option"
 import * as Schema from "effect/Schema"
 
@@ -42,16 +43,17 @@ class UnknownProjectSlug extends Schema.TaggedError<UnknownProjectSlug>()("Unkno
   message: Schema.String,
 }) {}
 
-function unknownProjectSlug(slug: string): never {
-  throw new UnknownProjectSlug({
-    message: `Unknown APP_SLUG "${slug}". Expected one of: ${projectSlugs().join(", ")}.`,
-  })
-}
-
-export const getProject = (slug: string): ProjectConfig =>
-  Arr.findFirst(projectSlugList, (projectSlug) => projectSlug === slug).pipe(
-    Option.match({
-      onSome: (projectSlug) => projects[projectSlug],
-      onNone: () => unknownProjectSlug(slug),
-    }),
+export const getProject = Effect.fn("getProject")(function* (slug: string) {
+  return yield* Arr.matchLeft(
+    Option.toArray(Arr.findFirst(projectSlugList, (projectSlug) => projectSlug === slug)),
+    {
+      onEmpty: () =>
+        Effect.fail(
+          new UnknownProjectSlug({
+            message: `Unknown APP_SLUG "${slug}". Expected one of: ${projectSlugs().join(", ")}.`,
+          }),
+        ),
+      onNonEmpty: (projectSlug) => Effect.succeed(projects[projectSlug]),
+    },
   )
+})
