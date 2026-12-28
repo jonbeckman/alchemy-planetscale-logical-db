@@ -52,7 +52,7 @@
     "@types/pg": "^8.15.6",
     "alchemy": "2.0.0-beta.88",
     "effect": "4.2.1",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-plugin-solzero": "0.1.0",
     "tegami": "1.7.0",
