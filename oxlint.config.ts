@@ -58,7 +58,7 @@ const effectPluginRules = [
   "casting-awareness",
   // Plugin anti-slop rules this tree already satisfies.
   // solzero effectRules already errors on prefer-option-over-null.
-  // The plugin prefer-option-over-null rule also flags optional parameters, which resource props use.
+  // The plugin prefer-option-over-null rule flags `T | undefined` unions, which this tree still uses.
   "no-chained-type-assertions",
   "no-conditional-empty-object-spread",
   "no-known-value-widening",
